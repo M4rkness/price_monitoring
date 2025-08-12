@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*$py.class
+
+# Django
+*.log
+db.sqlite3
+media/
+staticfiles/
+local_settings.py
+
+# Virtual environment
+venv/
+env/
+.venv/
+.env/
+
+# Environment variables
+*.env
+
+# VS Code
+.vscode/
+.history/
+
+# macOS / Linux
+.DS_Store
+Thumbs.db
+.cache/
+*.swp
+*.swo
+
+# Migrations (если хотите игнорировать при тестировании)
+# **/migrations/*
+# !**/migrations/__init__.py
+
+# Coverage / Tests
+htmlcov/
+.coverage
+.tox/
+.nox/
+pytest_cache/

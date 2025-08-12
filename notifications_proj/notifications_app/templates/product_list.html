@@ -1,0 +1,10 @@
+<h1>Список продуктов</h1>
+    <ul>
+        {% for product in products %}
+            <li>{{ product.name }} — <b>({{ product.last_price }})</b> <br><a href="{{ product.url }}" target="_blank">{{ product.url }}</a></li>
+        {% empty %}
+            <li>Нет продуктов</li>
+        {% endfor %}
+    </ul>
+
+<a href="{% url 'add_product' %}">Добавить продукт</a>

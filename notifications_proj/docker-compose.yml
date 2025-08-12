@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - rabbitmq
+    env_file:
+      - .env
+
+  worker:
+    build: .
+    command: celery -A notifications_proj worker -l info
+    volumes:
+      - .:/app
+    depends_on:
+      - rabbitmq
+    env_file:
+      - .env
+
+  beat:
+    build: .
+    command: celery -A notifications_proj beat -l info
+    volumes:
+      - .:/app
+    depends_on:
+      - rabbitmq
+    env_file:
+      - .env
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
